@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -25,9 +26,51 @@ class PushNotificationService {
 
   final FlutterLocalNotificationsPlugin _localNotifications = FlutterLocalNotificationsPlugin();
   bool _isInitialized = false;
+  StreamSubscription<String>? _tokenRefreshSubscription;
+  final Set<String> _recentMessageIds = {};
 
   /// Currently active conversation ID (suppresses banners when viewing the chat)
   static String? activeConversationId;
+
+  /// Evaluates whether a foreground push notification should be shown as a local banner
+  static bool shouldDisplayForegroundBanner({
+    required String? currentUserId,
+    required Map<String, dynamic> data,
+    String? messageId,
+    Set<String>? seenMessageIds,
+    String? currentActiveConversationId,
+  }) {
+    if (messageId != null && messageId.isNotEmpty && seenMessageIds != null) {
+      if (seenMessageIds.contains(messageId)) {
+        return false;
+      }
+      if (seenMessageIds.length >= 50) {
+        seenMessageIds.clear();
+      }
+      seenMessageIds.add(messageId);
+    }
+
+    final senderId = data['sender_id'] ?? data['reference_id'];
+    final recipientId = data['recipient_id'];
+    final type = data['type'];
+
+    if (currentUserId != null && recipientId != null && currentUserId != recipientId) {
+      return false;
+    }
+
+    if (currentUserId != null && senderId != null && currentUserId == senderId) {
+      return false;
+    }
+
+    if (type == 'new_message' && currentActiveConversationId != null) {
+      final convId = data['conversation_id'] ?? data['reference_id'];
+      if (convId == currentActiveConversationId) {
+        return false;
+      }
+    }
+
+    return true;
+  }
 
   /// High importance notification channel for WhatsApp-style Heads-Up pop-up banners
   static const AndroidNotificationChannel _highImportanceChannel = AndroidNotificationChannel(
@@ -90,40 +133,28 @@ class PushNotificationService {
         sound: true,
       );
 
-      // 4. Handle foreground notifications (show heads-up banner)
+      // 4. Handle foreground notifications (show heads-up banner on Android; iOS handles via presentation options)
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
         debugPrint('Got a message whilst in the foreground: ${message.messageId}');
 
         final currentUserId = Supabase.instance.client.auth.currentUser?.id;
-        final senderId = message.data['sender_id'] ?? message.data['reference_id'];
-        final recipientId = message.data['recipient_id'];
-        final type = message.data['type'];
+        final shouldShow = shouldDisplayForegroundBanner(
+          currentUserId: currentUserId,
+          data: message.data,
+          messageId: message.messageId,
+          seenMessageIds: _recentMessageIds,
+          currentActiveConversationId: activeConversationId,
+        );
 
-        // 1. Suppress notification if this push was meant for a different user account on this device
-        if (currentUserId != null && recipientId != null && currentUserId != recipientId) {
-          debugPrint('Suppressing popup meant for different account ($recipientId)');
+        if (!shouldShow) {
+          debugPrint('Suppressing duplicate or self/inactive foreground popup');
           return;
-        }
-
-        // 2. Suppress notification if current user is the sender of this message/alert
-        if (currentUserId != null && senderId != null && currentUserId == senderId) {
-          debugPrint('Suppressing popup for self-sent event');
-          return;
-        }
-
-        // 3. Suppress notification if user is currently looking at this active conversation
-        if (type == 'new_message' && activeConversationId != null) {
-          final convId = message.data['conversation_id'] ?? message.data['reference_id'];
-          if (convId == activeConversationId) {
-            debugPrint('Suppressing in-chat popup for active conversation $activeConversationId');
-            return;
-          }
         }
 
         final notification = message.notification;
-        if (notification != null) {
+        if (notification != null && Platform.isAndroid) {
           _localNotifications.show(
-            notification.hashCode,
+            (message.messageId ?? notification.hashCode.toString()).hashCode,
             notification.title ?? 'TKMingle Alert',
             notification.body ?? '',
             NotificationDetails(
@@ -210,8 +241,9 @@ class PushNotificationService {
         debugPrint("Successfully synced device token with Supabase for user $userId");
       }
 
-      // Listen for token refreshes
-      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) async {
+      // Listen for token refreshes (replace any prior listener to prevent stacking)
+      await _tokenRefreshSubscription?.cancel();
+      _tokenRefreshSubscription = FirebaseMessaging.instance.onTokenRefresh.listen((newToken) async {
         try {
           final supabase = Supabase.instance.client;
           try {

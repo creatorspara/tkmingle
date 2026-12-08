@@ -258,6 +258,10 @@ class NotificationsScreen extends ConsumerWidget {
                         context.push('/profile/${notif.referenceId}');
                       } else if (notif.type == 'circle_post' && notif.referenceId.isNotEmpty) {
                         context.push('/post/${notif.referenceId}');
+                      } else if (notif.type == 'tea_post') {
+                        context.go('/tea');
+                      } else if (notif.type == 'role_elevation' && notif.referenceId.isNotEmpty) {
+                        context.push('/circle/${notif.referenceId}');
                       }
                     },
                   ),
@@ -284,6 +288,10 @@ class NotificationsScreen extends ConsumerWidget {
         return Icons.chat_bubble_outline_rounded;
       case 'circle_post':
         return Icons.groups_rounded;
+      case 'tea_post':
+        return Icons.local_cafe_rounded;
+      case 'admin_notice':
+        return Icons.campaign_rounded;
       default:
         return Icons.verified_user_rounded;
     }
@@ -295,6 +303,8 @@ class NotificationsScreen extends ConsumerWidget {
         return AppColors.highlight.withOpacity(0.18);
       case 'circle_post':
         return AppColors.secondaryAccent.withOpacity(0.18);
+      case 'tea_post':
+        return AppColors.highlightWarm.withOpacity(0.18);
       default:
         return AppColors.primaryAccent.withOpacity(0.18);
     }
@@ -306,6 +316,8 @@ class NotificationsScreen extends ConsumerWidget {
         return AppColors.highlight;
       case 'circle_post':
         return AppColors.secondaryAccent;
+      case 'tea_post':
+        return AppColors.highlightWarm;
       default:
         return AppColors.primaryAccent;
     }

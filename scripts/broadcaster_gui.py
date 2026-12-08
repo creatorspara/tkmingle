@@ -492,9 +492,18 @@ class TKMingleBroadcasterApp:
             self._log(f"In-app notifications inserted for {inapp_count} student profiles.")
 
             self._log("Fetching active device tokens from Supabase...")
-            devices = fetch_device_tokens()
+            raw_devices = fetch_device_tokens()
+            seen_tokens = set()
+            devices = []
+            for dev in raw_devices:
+                dt = (dev.get("device_token") or "").strip()
+                if not dt or dt in seen_tokens:
+                    continue
+                seen_tokens.add(dt)
+                devices.append({"device_token": dt, **dev})
+
             total_devices = len(devices)
-            self._log(f"Found {total_devices} active mobile device tokens.")
+            self._log(f"Found {total_devices} unique active mobile device tokens.")
 
             success_count = 0
             fail_count = 0
