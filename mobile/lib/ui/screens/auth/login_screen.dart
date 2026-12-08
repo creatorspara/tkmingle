@@ -42,13 +42,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             _emailController.text.trim(),
             _passwordController.text,
           );
-      final user = ref.read(authProvider).value;
       if (mounted) {
-        if (user != null && user.isAdmin) {
-          context.go('/admin');
-        } else {
-          context.go('/discover');
-        }
+        context.go('/discover');
       }
     } on AuthException catch (e) {
       if (mounted) {

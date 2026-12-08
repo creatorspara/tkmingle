@@ -24,10 +24,6 @@ import '../../ui/screens/profile/my_profile_screen.dart';
 import '../../ui/screens/profile/edit_profile_screen.dart';
 import '../../ui/screens/profile/privacy_settings_screen.dart';
 import '../../ui/screens/profile/account_settings_screen.dart';
-import '../../ui/screens/admin/admin_dashboard_screen.dart';
-import '../../ui/screens/admin/admin_verification_screen.dart';
-import '../../ui/screens/admin/admin_moderation_screen.dart';
-import '../../ui/screens/admin/club_head_approvals_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -176,22 +172,6 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/account-settings',
       builder: (context, state) => const AccountSettingsScreen(),
-    ),
-    GoRoute(
-      path: '/admin',
-      builder: (context, state) => const AdminDashboardScreen(),
-    ),
-    GoRoute(
-      path: '/admin/verifications',
-      builder: (context, state) => const AdminVerificationScreen(),
-    ),
-    GoRoute(
-      path: '/admin/moderation',
-      builder: (context, state) => const AdminModerationScreen(),
-    ),
-    GoRoute(
-      path: '/admin/club-heads',
-      builder: (context, state) => const ClubHeadApprovalsScreen(),
     ),
   ],
 );

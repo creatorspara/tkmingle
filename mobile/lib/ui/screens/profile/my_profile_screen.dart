@@ -226,47 +226,6 @@ class MyProfileScreen extends ConsumerWidget {
                 }),
                 const SizedBox(height: 16),
               ],
-              // Admin portal button (if admin)
-              if (currentUser.isAdmin) ...[
-                Container(
-                  margin: const EdgeInsets.symmetric(vertical: 12),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: AppColors.highlightWarm.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.highlightWarm.withOpacity(0.4)),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.admin_panel_settings_rounded, color: AppColors.highlightWarm, size: 28),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Administration Portal',
-                              style: AppTypography.titleMedium(AppColors.highlightWarm),
-                            ),
-                            Text(
-                              'Manage student verification & moderation queue',
-                              style: AppTypography.labelSmall(AppColors.darkTextSecondary),
-                            ),
-                          ],
-                        ),
-                      ),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.highlightWarm,
-                          foregroundColor: Colors.white,
-                        ),
-                        onPressed: () => context.push('/admin'),
-                        child: const Text('Open'),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
               const SizedBox(height: 24),
             ],
           ),
