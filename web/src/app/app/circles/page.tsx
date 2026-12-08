@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Users2,
   Plus,
@@ -11,6 +12,7 @@ import {
   Sparkles,
   Send,
   CheckCircle2,
+  BookOpen,
 } from "lucide-react";
 import { MOCK_CIRCLES, MOCK_POSTS, CirclePostItem } from "@/lib/mockData";
 import { useCurrentUser } from "@/lib/useUser";
@@ -75,12 +77,20 @@ export default function CirclesPage() {
           </p>
         </div>
 
-        <button
-          onClick={() => setShowPostModal(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-tk-btn bg-brand-purple hover:bg-brand-purple/90 text-white text-xs font-semibold shadow-purple-glow transition-all"
-        >
-          <Plus className="w-4 h-4" /> Start Discussion
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/app/question-banks"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-tk-btn bg-brand-navyCard hover:border-brand-teal/60 border border-brand-border text-brand-teal text-xs font-semibold transition-all"
+          >
+            <BookOpen className="w-4 h-4" /> Question Banks
+          </Link>
+          <button
+            onClick={() => setShowPostModal(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-tk-btn bg-brand-purple hover:bg-brand-purple/90 text-white text-xs font-semibold shadow-purple-glow transition-all"
+          >
+            <Plus className="w-4 h-4" /> Start Discussion
+          </button>
+        </div>
       </div>
 
       {/* Categories Bar */}

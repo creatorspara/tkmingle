@@ -15,6 +15,7 @@ import {
   Sparkles,
   Loader2,
   Coffee,
+  BookOpen,
 } from "lucide-react";
 import { useCurrentUser } from "@/lib/useUser";
 import { fetchReceivedRequests } from "@/lib/connections";
@@ -67,6 +68,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { label: "Discover", href: "/app/discover", icon: Compass },
     { label: "Campus Circles", href: "/app/circles", icon: Users2 },
+    { label: "Question Banks", href: "/app/question-banks", icon: BookOpen },
     { label: "Spill the Tea ☕", href: "/app/tea", icon: Coffee },
     { label: "Messages", href: "/app/messages", icon: MessageSquare },
     { label: "My Profile", href: "/app/profile", icon: User },
@@ -197,6 +199,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
         <div className="flex items-center gap-2.5">
+          <Link
+            href="/app/question-banks"
+            title="TKMCE Question Banks"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-navyCard border border-brand-border text-brand-teal hover:border-brand-teal/60 transition-colors"
+          >
+            <BookOpen className="w-4 h-4" />
+          </Link>
           {incomingCount > 0 && (
             <Link
               href="/app/discover"
@@ -227,7 +236,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Bottom Navigation Bar */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-brand-navySecondary/95 backdrop-blur-lg border-t border-brand-border px-4 py-2.5 flex justify-between items-center">
-        {navItems.slice(0, 5).map((item) => {
+        {navItems.filter((i) => i.href !== "/app/question-banks").slice(0, 5).map((item) => {
           const Icon = item.icon;
           const isActive = pathname.startsWith(item.href);
           const showBadge = item.label === "Discover" && incomingCount > 0;

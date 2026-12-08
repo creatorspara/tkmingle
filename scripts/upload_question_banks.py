@@ -188,16 +188,18 @@ def upsert_metadata_batch(entries: list[dict], service_key: str) -> None:
             }
             for e in entries[i : i + batch_size]
         ]
+        headers = {
+            "apikey": service_key,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates",
+        }
+        if not service_key.startswith("sb_"):
+            headers["Authorization"] = f"Bearer {service_key}"
         req = urllib.request.Request(
             url,
             data=json.dumps(chunk).encode("utf-8"),
             method="POST",
-            headers={
-                "Authorization": f"Bearer {service_key}",
-                "apikey": service_key,
-                "Content-Type": "application/json",
-                "Prefer": "resolution=merge-duplicates",
-            },
+            headers=headers,
         )
         with urllib.request.urlopen(req, timeout=30) as resp:
             if resp.status not in (200, 201):
