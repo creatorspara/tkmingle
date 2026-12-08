@@ -134,8 +134,8 @@ class TKMingleBroadcasterApp:
     def __init__(self, root):
         self.root = root
         self.root.title("TKMingle Campus Broadcaster")
-        self.root.geometry("640x700")
-        self.root.minsize(580, 620)
+        self.root.geometry("680x760")
+        self.root.minsize(600, 680)
         self.root.configure(bg="#0A1026")
 
         # Styling
@@ -145,12 +145,49 @@ class TKMingleBroadcasterApp:
         self.accent_teal = "#50D6C2"
         self.text_white = "#F6F5FF"
         self.text_muted = "#A5A9BC"
+        self.btn_bg = "#1E2648"
+        self.btn_active = "#2D3768"
 
+        self._init_templates()
         self._build_ui()
+
+    def _init_templates(self):
+        self.templates = {
+            "⚠️ Under Maintenance (Glitches Expected)": {
+                "title": "⚠️ Under Maintenance — Possible Glitches",
+                "body": "TKMingle is currently undergoing system maintenance. You may experience temporary glitches or slow responses. Thank you for your patience!",
+                "ref": "maintenance"
+            },
+            "🛠️ Database Maintenance": {
+                "title": "🛠️ Database Maintenance in Progress",
+                "body": "We are performing routine database maintenance and optimizations. Some features or data sync might be temporarily unavailable.",
+                "ref": "db_maintenance"
+            },
+            "📲 App Updation (Glitches Possible)": {
+                "title": "📲 App Updation in Progress — May Observe Glitches",
+                "body": "We are actively deploying an app update. You may observe occasional glitches or restarts during this period. Please update to the latest build once available!",
+                "ref": "app_update"
+            },
+            "🚀 App Update Release (v2.5.5 Stable)": {
+                "title": "🚀 TKMingle v2.5.5 Stable is Live!",
+                "body": "A new major update is ready! Tap to update and experience the clean campus layout & latest fixes.",
+                "ref": "v2.5.5"
+            },
+            "☕ Campus Tea Notice": {
+                "title": "☕ New Campus Whispers on TKMingle!",
+                "body": "Fresh campus tea and lecture quotes just dropped. Check it out now!",
+                "ref": "tea_feed"
+            },
+            "📢 General Announcement": {
+                "title": "📢 TKMCE Campus Announcement",
+                "body": "Important campus update from TKMingle administration.",
+                "ref": "announcement"
+            }
+        }
 
     def _build_ui(self):
         # Header Frame
-        header = tk.Frame(self.root, bg=self.card_color, padx=20, pady=16)
+        header = tk.Frame(self.root, bg=self.card_color, padx=20, pady=14)
         header.pack(fill="x")
 
         title_lbl = tk.Label(
@@ -165,15 +202,129 @@ class TKMingleBroadcasterApp:
         sub_lbl = tk.Label(
             header,
             text="Send push notifications and text alerts to all registered TKMCE campus devices.",
-            font=("Segoe UI", 10),
+            font=("Segoe UI", 9),
             fg=self.text_muted,
             bg=self.card_color
         )
-        sub_lbl.pack(anchor="w", pady=(4, 0))
+        sub_lbl.pack(anchor="w", pady=(2, 0))
 
         # Main Body
-        body = tk.Frame(self.root, bg=self.bg_color, padx=20, pady=16)
+        body = tk.Frame(self.root, bg=self.bg_color, padx=20, pady=12)
         body.pack(fill="both", expand=True)
+
+        # Template Selection Section
+        tk.Label(
+            body,
+            text="NOTIFICATION TEMPLATE / PRESET (SELECT TO AUTO-FILL)",
+            font=("Segoe UI", 9, "bold"),
+            fg=self.accent_purple,
+            bg=self.bg_color
+        ).pack(anchor="w", pady=(0, 4))
+
+        template_frame = tk.Frame(body, bg=self.bg_color)
+        template_frame.pack(fill="x", pady=(0, 6))
+
+        self.combo_var = tk.StringVar(value="⚠️ Under Maintenance (Glitches Expected)")
+        self.combo_template = ttk.Combobox(
+            template_frame,
+            textvariable=self.combo_var,
+            values=list(self.templates.keys()),
+            state="readonly",
+            font=("Segoe UI", 10)
+        )
+        self.combo_template.pack(side="left", fill="x", expand=True, ipady=3, padx=(0, 8))
+        self.combo_template.bind("<<ComboboxSelected>>", lambda e: self.apply_template(self.combo_var.get()))
+
+        apply_btn = tk.Button(
+            template_frame,
+            text="Apply Template",
+            font=("Segoe UI", 9, "bold"),
+            bg=self.btn_bg,
+            fg=self.accent_teal,
+            activebackground=self.btn_active,
+            relief="flat",
+            padx=10,
+            pady=3,
+            cursor="hand2",
+            command=lambda: self.apply_template(self.combo_var.get())
+        )
+        apply_btn.pack(side="right")
+
+        # Quick Preset Buttons
+        btn_style = {
+            "font": ("Segoe UI", 8),
+            "bg": self.btn_bg,
+            "fg": self.text_white,
+            "relief": "flat",
+            "activebackground": self.accent_purple,
+            "padx": 6,
+            "pady": 2,
+            "cursor": "hand2"
+        }
+
+        # Row 1: Maintenance & Glitch templates requested
+        row1 = tk.Frame(body, bg=self.bg_color)
+        row1.pack(fill="x", pady=(0, 3))
+        tk.Label(
+            row1,
+            text="Maintenance:",
+            font=("Segoe UI", 8, "bold"),
+            fg=self.text_muted,
+            bg=self.bg_color
+        ).pack(side="left", padx=(0, 6))
+
+        tk.Button(
+            row1,
+            text="⚠️ 1. Under Maintenance",
+            command=lambda: self.apply_template("⚠️ Under Maintenance (Glitches Expected)"),
+            **btn_style
+        ).pack(side="left", padx=2)
+
+        tk.Button(
+            row1,
+            text="🛠️ 2. DB Maintenance",
+            command=lambda: self.apply_template("🛠️ Database Maintenance"),
+            **btn_style
+        ).pack(side="left", padx=2)
+
+        tk.Button(
+            row1,
+            text="📲 3. App Updation",
+            command=lambda: self.apply_template("📲 App Updation (Glitches Possible)"),
+            **btn_style
+        ).pack(side="left", padx=2)
+
+        # Row 2: Release & Campus alerts
+        row2 = tk.Frame(body, bg=self.bg_color)
+        row2.pack(fill="x", pady=(0, 10))
+        tk.Label(
+            row2,
+            text="Announce:     ",
+            font=("Segoe UI", 8, "bold"),
+            fg=self.text_muted,
+            bg=self.bg_color
+        ).pack(side="left", padx=(0, 6))
+
+        tk.Button(
+            row2,
+            text="🚀 v2.5.5 Release",
+            command=lambda: self.apply_template("🚀 App Update Release (v2.5.5 Stable)"),
+            **btn_style
+        ).pack(side="left", padx=2)
+
+        tk.Button(
+            row2,
+            text="☕ Campus Tea",
+            command=lambda: self.apply_template("☕ Campus Tea Notice"),
+            **btn_style
+        ).pack(side="left", padx=2)
+
+        tk.Button(
+            row2,
+            text="📢 General Alert",
+            command=lambda: self.apply_template("📢 General Announcement"),
+            **btn_style
+        ).pack(side="left", padx=2)
 
         # Title Input
         tk.Label(
@@ -182,11 +333,11 @@ class TKMingleBroadcasterApp:
             font=("Segoe UI", 9, "bold"),
             fg=self.accent_purple,
             bg=self.bg_color
-        ).pack(anchor="w", pady=(0, 4))
+        ).pack(anchor="w", pady=(0, 3))
 
         self.title_entry = tk.Entry(
             body,
-            font=("Segoe UI", 11),
+            font=("Segoe UI", 10),
             bg=self.card_color,
             fg=self.text_white,
             insertbackground=self.text_white,
@@ -195,8 +346,7 @@ class TKMingleBroadcasterApp:
             highlightbackground="#303451",
             highlightcolor=self.accent_purple
         )
-        self.title_entry.pack(fill="x", ipady=8, pady=(0, 14))
-        self.title_entry.insert(0, "🚀 TKMingle v2.5.0 Stable is Live!")
+        self.title_entry.pack(fill="x", ipady=6, pady=(0, 10))
 
         # Message Body Input
         tk.Label(
@@ -205,25 +355,21 @@ class TKMingleBroadcasterApp:
             font=("Segoe UI", 9, "bold"),
             fg=self.accent_purple,
             bg=self.bg_color
-        ).pack(anchor="w", pady=(0, 4))
+        ).pack(anchor="w", pady=(0, 3))
 
         self.body_text = tk.Text(
             body,
-            font=("Segoe UI", 11),
+            font=("Segoe UI", 10),
             bg=self.card_color,
             fg=self.text_white,
             insertbackground=self.text_white,
-            height=4,
+            height=3,
             relief="flat",
             highlightthickness=1,
             highlightbackground="#303451",
             highlightcolor=self.accent_purple
         )
-        self.body_text.pack(fill="x", pady=(0, 14))
-        self.body_text.insert(
-            "1.0",
-            "A new major update is ready! Tap to update and experience the clean campus layout & latest fixes."
-        )
+        self.body_text.pack(fill="x", pady=(0, 10))
 
         # Reference Link / ID (Optional)
         tk.Label(
@@ -232,7 +378,7 @@ class TKMingleBroadcasterApp:
             font=("Segoe UI", 9, "bold"),
             fg=self.text_muted,
             bg=self.bg_color
-        ).pack(anchor="w", pady=(0, 4))
+        ).pack(anchor="w", pady=(0, 3))
 
         self.ref_entry = tk.Entry(
             body,
@@ -245,52 +391,10 @@ class TKMingleBroadcasterApp:
             highlightbackground="#303451",
             highlightcolor=self.accent_teal
         )
-        self.ref_entry.pack(fill="x", ipady=6, pady=(0, 16))
-        self.ref_entry.insert(0, "v2.5.0")
+        self.ref_entry.pack(fill="x", ipady=5, pady=(0, 12))
 
-        # Quick Preset Buttons
-        preset_frame = tk.Frame(body, bg=self.bg_color)
-        preset_frame.pack(fill="x", pady=(0, 16))
-
-        tk.Label(
-            preset_frame,
-            text="Quick Presets:",
-            font=("Segoe UI", 9, "bold"),
-            fg=self.text_muted,
-            bg=self.bg_color
-        ).pack(side="left", padx=(0, 8))
-
-        btn_style = {
-            "font": ("Segoe UI", 9),
-            "bg": "#1E2648",
-            "fg": self.text_white,
-            "relief": "flat",
-            "activebackground": self.accent_purple,
-            "padx": 8,
-            "pady": 2,
-            "cursor": "hand2"
-        }
-
-        tk.Button(
-            preset_frame,
-            text="🚀 App Update",
-            command=self._preset_update,
-            **btn_style
-        ).pack(side="left", padx=4)
-
-        tk.Button(
-            preset_frame,
-            text="☕ Campus Tea Notice",
-            command=self._preset_tea,
-            **btn_style
-        ).pack(side="left", padx=4)
-
-        tk.Button(
-            preset_frame,
-            text="📢 General Alert",
-            command=self._preset_alert,
-            **btn_style
-        ).pack(side="left", padx=4)
+        # Populate initial template
+        self.apply_template("⚠️ Under Maintenance (Glitches Expected)", log=False)
 
         # Dispatch Action Button
         self.send_btn = tk.Button(
@@ -301,11 +405,11 @@ class TKMingleBroadcasterApp:
             fg="white",
             activebackground="#725FEB",
             relief="flat",
-            pady=10,
+            pady=8,
             cursor="hand2",
             command=self._start_broadcast
         )
-        self.send_btn.pack(fill="x", pady=(0, 16))
+        self.send_btn.pack(fill="x", pady=(0, 12))
 
         # Status & Activity Log
         tk.Label(
@@ -314,53 +418,44 @@ class TKMingleBroadcasterApp:
             font=("Segoe UI", 9, "bold"),
             fg=self.accent_teal,
             bg=self.bg_color
-        ).pack(anchor="w", pady=(0, 4))
+        ).pack(anchor="w", pady=(0, 3))
 
         self.log_box = tk.Text(
             body,
             font=("Consolas", 9),
             bg="#0D132A",
             fg="#50D6C2",
-            height=10,
+            height=8,
             relief="flat",
             highlightthickness=1,
             highlightbackground="#232946"
         )
         self.log_box.pack(fill="both", expand=True)
-        self._log("Ready. Enter title and message above, then click Dispatch.")
+        self._log("Ready. Select a template above or customize your message, then click Dispatch.")
+
+    def apply_template(self, key, log=True):
+        tpl = self.templates.get(key)
+        if not tpl:
+            return
+        self.title_entry.delete(0, tk.END)
+        self.title_entry.insert(0, tpl["title"])
+        self.body_text.delete("1.0", tk.END)
+        self.body_text.insert("1.0", tpl["body"])
+        self.ref_entry.delete(0, tk.END)
+        self.ref_entry.insert(0, tpl["ref"])
+        if hasattr(self, "combo_var"):
+            self.combo_var.set(key)
+        if log:
+            self._log(f"Applied template: {key}")
 
     def _preset_update(self):
-        self.title_entry.delete(0, tk.END)
-        self.title_entry.insert(0, "🚀 TKMingle v2.5.0 Stable is Live!")
-        self.body_text.delete("1.0", tk.END)
-        self.body_text.insert(
-            "1.0",
-            "A new major update is ready! Tap to update and experience the clean campus layout & latest fixes."
-        )
-        self.ref_entry.delete(0, tk.END)
-        self.ref_entry.insert(0, "v2.5.0")
+        self.apply_template("🚀 App Update Release (v2.5.5 Stable)")
 
     def _preset_tea(self):
-        self.title_entry.delete(0, tk.END)
-        self.title_entry.insert(0, "☕ New Campus Whispers on TKMingle!")
-        self.body_text.delete("1.0", tk.END)
-        self.body_text.insert(
-            "1.0",
-            "Fresh campus tea and lecture quotes just dropped. Check it out now!"
-        )
-        self.ref_entry.delete(0, tk.END)
-        self.ref_entry.insert(0, "tea_feed")
+        self.apply_template("☕ Campus Tea Notice")
 
     def _preset_alert(self):
-        self.title_entry.delete(0, tk.END)
-        self.title_entry.insert(0, "📢 TKMCE Campus Announcement")
-        self.body_text.delete("1.0", tk.END)
-        self.body_text.insert(
-            "1.0",
-            "Important campus update from TKMingle administration."
-        )
-        self.ref_entry.delete(0, tk.END)
-        self.ref_entry.insert(0, "announcement")
+        self.apply_template("📢 General Announcement")
 
     def _log(self, text):
         timestamp = time.strftime("%H:%M:%S")
