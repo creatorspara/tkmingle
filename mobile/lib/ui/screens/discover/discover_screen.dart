@@ -191,6 +191,14 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Question Banks',
+            icon: Icon(
+              Icons.menu_book_rounded,
+              color: isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
+            ),
+            onPressed: () => context.push('/question-banks'),
+          ),
           // Connection Requests Button with Badge
           Consumer(
             builder: (context, ref, child) {

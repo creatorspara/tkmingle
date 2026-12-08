@@ -40,6 +40,32 @@ class MainActivity: FlutterActivity() {
                 } else {
                     result.error("INVALID_ARGUMENT", "filePath is required", null)
                 }
+            } else if (call.method == "openPdf") {
+                val filePath = call.argument<String>("filePath")
+                if (filePath != null) {
+                    try {
+                        val file = File(filePath)
+                        if (file.exists()) {
+                            val uri: Uri = FileProvider.getUriForFile(
+                                this,
+                                "${applicationContext.packageName}.fileprovider",
+                                file
+                            )
+                            val intent = Intent(Intent.ACTION_VIEW).apply {
+                                setDataAndType(uri, "application/pdf")
+                                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            }
+                            startActivity(intent)
+                            result.success(true)
+                        } else {
+                            result.error("FILE_NOT_FOUND", "PDF file does not exist at $filePath", null)
+                        }
+                    } catch (e: Exception) {
+                        result.error("OPEN_PDF_ERROR", e.localizedMessage, null)
+                    }
+                } else {
+                    result.error("INVALID_ARGUMENT", "filePath is required", null)
+                }
             } else if (call.method == "openUrl") {
                 val url = call.argument<String>("url")
                 if (url != null) {

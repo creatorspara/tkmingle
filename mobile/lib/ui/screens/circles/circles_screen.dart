@@ -85,6 +85,11 @@ class _CirclesScreenState extends ConsumerState<CirclesScreen>
         ),
         actions: [
           IconButton(
+            tooltip: 'TKMCE Question Banks',
+            icon: const Icon(Icons.menu_book_rounded, color: AppColors.tkmPurple),
+            onPressed: () => context.push('/question-banks'),
+          ),
+          IconButton(
             tooltip: 'Join Event via Code',
             icon: const Icon(Icons.confirmation_number_outlined, color: AppColors.accentTeal),
             onPressed: () => JoinEventModal.show(context),

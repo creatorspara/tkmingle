@@ -24,6 +24,7 @@ import '../../ui/screens/profile/my_profile_screen.dart';
 import '../../ui/screens/profile/edit_profile_screen.dart';
 import '../../ui/screens/profile/privacy_settings_screen.dart';
 import '../../ui/screens/profile/account_settings_screen.dart';
+import '../../ui/screens/academics/question_banks_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -172,6 +173,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/account-settings',
       builder: (context, state) => const AccountSettingsScreen(),
+    ),
+    GoRoute(
+      path: '/question-banks',
+      builder: (context, state) => const QuestionBanksScreen(),
     ),
   ],
 );
