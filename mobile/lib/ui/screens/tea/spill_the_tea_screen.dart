@@ -790,7 +790,7 @@ class _SpillTheTeaScreenState extends ConsumerState<SpillTheTeaScreen> {
                     decoration: BoxDecoration(
                       color: AppColors.tkmPurple.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border(
+                      border: const Border(
                         left: BorderSide(color: AppColors.tkmPurple, width: 3),
                       ),
                     ),
@@ -860,9 +860,9 @@ class _SpillTheTeaScreenState extends ConsumerState<SpillTheTeaScreen> {
                           color: Colors.black.withOpacity(0.7),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Row(
+                        child: const Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: const [
+                          children: [
                             Icon(Icons.fullscreen, color: Colors.white, size: 14),
                             SizedBox(width: 4),
                             Text('Enlarge', style: TextStyle(color: Colors.white, fontSize: 10)),
@@ -1023,8 +1023,8 @@ class _SpillTheTeaScreenState extends ConsumerState<SpillTheTeaScreen> {
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: Colors.amber.withOpacity(0.3)),
                       ),
-                      child: Row(
-                        children: const [
+                      child: const Row(
+                        children: [
                           Icon(Icons.lock, color: Colors.amber, size: 16),
                           SizedBox(width: 8),
                           Expanded(
@@ -1572,18 +1572,18 @@ class _CreateTeaSheetState extends ConsumerState<_CreateTeaSheet> {
                                 width: _isAnonymous ? 2 : 1,
                               ),
                             ),
-                            child: Column(
+                            child: const Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
-                                  children: const [
+                                  children: [
                                     Icon(Icons.visibility_off, color: AppColors.tkmPurple, size: 16),
                                     SizedBox(width: 6),
                                     Text('Anonymous', style: TextStyle(fontWeight: FontWeight.bold)),
                                   ],
                                 ),
-                                const SizedBox(height: 4),
-                                const Text(
+                                SizedBox(height: 4),
+                                Text(
                                   'Uses a Malayalam pop culture alias',
                                   style: TextStyle(fontSize: 10, color: AppColors.darkTextMuted),
                                 ),
@@ -1608,18 +1608,18 @@ class _CreateTeaSheetState extends ConsumerState<_CreateTeaSheet> {
                                 width: !_isAnonymous ? 2 : 1,
                               ),
                             ),
-                            child: Column(
+                            child: const Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
-                                  children: const [
+                                  children: [
                                     Icon(Icons.person, color: AppColors.accentTeal, size: 16),
                                     SizedBox(width: 6),
                                     Text('With Profile', style: TextStyle(fontWeight: FontWeight.bold)),
                                   ],
                                 ),
-                                const SizedBox(height: 4),
-                                const Text(
+                                SizedBox(height: 4),
+                                Text(
                                   'Shows your real student name',
                                   style: TextStyle(fontSize: 10, color: AppColors.darkTextMuted),
                                 ),

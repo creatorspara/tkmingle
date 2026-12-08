@@ -7,6 +7,7 @@ import 'package:tkmingle/data/repositories/user_repository.dart';
 import 'package:tkmingle/data/repositories/connection_repository.dart';
 import 'package:tkmingle/data/repositories/circle_repository.dart';
 import 'package:tkmingle/data/repositories/message_repository.dart';
+import 'package:tkmingle/data/repositories/notification_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -18,6 +19,7 @@ void main() {
     late LocalCircleRepository circleRepo;
     late LocalMessageRepository msgRepo;
     late LocalAuthRepository authRepo;
+    late LocalNotificationRepository notifRepo;
 
     setUp(() {
       userRepo = LocalUserRepository();
@@ -25,6 +27,7 @@ void main() {
       circleRepo = LocalCircleRepository();
       msgRepo = LocalMessageRepository(userRepository: userRepo);
       authRepo = LocalAuthRepository();
+      notifRepo = LocalNotificationRepository();
     });
 
     test('Auth Repository seeds initial current user correctly', () async {
@@ -239,6 +242,28 @@ void main() {
       final connsA = await connRepo.getConnections(uA);
       expect(connsB.any((c) => c.userIds.contains(uA)), isTrue);
       expect(connsA.any((c) => c.userIds.contains(uB)), isTrue);
+    });
+
+    test('Campus Notification Center: unread count, read marking, and bulk operations', () async {
+      const testUser = 'user_current';
+      final notifications = await notifRepo.getNotifications(testUser);
+      expect(notifications, isNotEmpty);
+
+      // Verify unread count computation
+      final unreadCount = await notifRepo.getUnreadCount(testUser);
+      final manualUnread = notifications.where((n) => !n.read).length;
+      expect(unreadCount, equals(manualUnread));
+
+      // Mark single notification as read
+      final firstUnread = notifications.firstWhere((n) => !n.read);
+      await notifRepo.markAsRead(firstUnread.id);
+      final newUnreadCount = await notifRepo.getUnreadCount(testUser);
+      expect(newUnreadCount, equals(unreadCount - 1));
+
+      // Mark all as read
+      await notifRepo.markAllAsRead(testUser);
+      final finalUnreadCount = await notifRepo.getUnreadCount(testUser);
+      expect(finalUnreadCount, equals(0));
     });
   });
 }
