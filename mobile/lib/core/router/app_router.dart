@@ -27,6 +27,7 @@ import '../../ui/screens/profile/account_settings_screen.dart';
 import '../../ui/screens/admin/admin_dashboard_screen.dart';
 import '../../ui/screens/admin/admin_verification_screen.dart';
 import '../../ui/screens/admin/admin_moderation_screen.dart';
+import '../../ui/screens/admin/club_head_approvals_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -187,6 +188,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/admin/moderation',
       builder: (context, state) => const AdminModerationScreen(),
+    ),
+    GoRoute(
+      path: '/admin/club-heads',
+      builder: (context, state) => const ClubHeadApprovalsScreen(),
     ),
   ],
 );

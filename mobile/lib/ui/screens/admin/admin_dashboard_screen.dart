@@ -179,6 +179,16 @@ class AdminDashboardScreen extends ConsumerWidget {
                 onTap: () => context.push('/admin/moderation'),
               ),
               const SizedBox(height: 12),
+              // Card for Club Head Approvals
+              _AdminActionCard(
+                title: 'Club Head & Circle Lead Approvals',
+                subtitle: 'Review student applications for Club Head (e.g. ISTE TKMCE, IEEE) to grant event logging permissions.',
+                icon: Icons.verified_user_outlined,
+                badgeCount: 0,
+                badgeColor: AppColors.accentTeal,
+                onTap: () => context.push('/admin/club-heads'),
+              ),
+              const SizedBox(height: 12),
               // Card for Domain Configuration
               _AdminActionCard(
                 title: 'Allowed College Email Domains',

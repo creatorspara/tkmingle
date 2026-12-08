@@ -10,6 +10,7 @@ import '../../../state/circle_provider.dart';
 import '../../components/empty_state_view.dart';
 import '../../components/interest_chip.dart';
 import '../../components/status_badge.dart';
+import 'join_event_modal.dart';
 
 class CirclesScreen extends ConsumerStatefulWidget {
   const CirclesScreen({super.key});
@@ -84,6 +85,11 @@ class _CirclesScreenState extends ConsumerState<CirclesScreen>
         ),
         actions: [
           IconButton(
+            tooltip: 'Join Event via Code',
+            icon: const Icon(Icons.confirmation_number_outlined, color: AppColors.accentTeal),
+            onPressed: () => JoinEventModal.show(context),
+          ),
+          IconButton(
             tooltip: 'Create New Circle',
             icon: const Icon(Icons.add_circle_outline_rounded, color: AppColors.primaryAccent),
             onPressed: () => context.push('/create-circle'),
@@ -103,6 +109,61 @@ class _CirclesScreenState extends ConsumerState<CirclesScreen>
       body: SafeArea(
         child: Column(
           children: [
+            // Join Event by Code Quick Banner
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+              child: InkWell(
+                onTap: () => JoinEventModal.show(context),
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        AppColors.tkmPurple.withOpacity(0.18),
+                        AppColors.accentTeal.withOpacity(0.12),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: AppColors.accentTeal.withOpacity(0.3),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.confirmation_number_outlined, color: AppColors.accentTeal, size: 20),
+                      const SizedBox(width: 10),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Have an Event Code?',
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                            ),
+                            Text(
+                              'Join club events & setup automated smart alarms',
+                              style: TextStyle(fontSize: 11, color: AppColors.darkTextMuted),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AppColors.accentTeal,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text(
+                          'Join',
+                          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 11),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             // Search Input
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
