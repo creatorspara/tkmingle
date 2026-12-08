@@ -84,6 +84,29 @@ mobile/
 
 ## Tasks
 
+### Task 0: Baseline All-in-All Reverification & Push Notification Test Suite
+
+**Files:**
+- Modify: `mobile/test/app_test.dart`
+- Modify: `mobile/lib/ui/screens/tea/spill_the_tea_screen.dart`
+
+- [x] **Step 1:** Rerun full Flutter test suite across all subsystems:
+  - Auth repository seeding & campus domain restriction.
+  - Student Discovery & cross-department filters.
+  - Mutual connection request lifecycle (pending_sent, pending_received, connected).
+  - Circle membership & community post creation.
+  - Realtime messaging, conversation channels, and timestamps.
+  - Account isolation and session clearing.
+  - Avatar system (24 brand presets & gradients).
+  - Password reset and update.
+  - Campus Notification Center: unread counting, read marking, and bulk operations.
+  - *Result: 11/11 tests passing green.*
+- [x] **Step 2:** Clean up all static analysis warnings in `mobile/lib`:
+  - Resolved 10 `prefer_const_constructors` / `prefer_const_literals` issues in `spill_the_tea_screen.dart`.
+  - Executed `flutter analyze` -> *No issues found (100% clean).*
+
+---
+
 ### Task 1: Supabase Database Migration for Events, Club Heads, and Join Codes
 
 **Files:**
